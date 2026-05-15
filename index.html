@@ -8,454 +8,134 @@
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --ink: #0f0e0c;
-  --ink2: #3a3832;
-  --ink3: #7a7670;
-  --paper: #f7f4ef;
-  --paper2: #ede9e2;
-  --paper3: #ddd8cf;
-  --accent: #c8440a;
-  --accent2: #e8620f;
-  --accent-bg: #fdf0ea;
-  --coral-bg: #FAECE7; --coral-s: #993C1D; --coral-t: #712B13;
-  --purple-bg: #EEEDFE; --purple-s: #534AB7; --purple-t: #3C3489;
-  --teal-bg: #E1F5EE; --teal-s: #0F6E56; --teal-t: #085041;
-  --amber-bg: #FAEEDA; --amber-s: #854F0B; --amber-t: #633806;
+  --ink:#0f0e0c; --ink2:#3a3832; --ink3:#7a7670;
+  --paper:#f7f4ef; --paper2:#ede9e2; --paper3:#ddd8cf;
+  --accent:#c8440a; --accent2:#e8620f; --accent-bg:#fdf0ea;
+  --coral-bg:#FAECE7; --coral-s:#993C1D; --coral-t:#712B13;
+  --purple-bg:#EEEDFE; --purple-s:#534AB7; --purple-t:#3C3489;
+  --teal-bg:#E1F5EE; --teal-s:#0F6E56; --teal-t:#085041;
+  --amber-bg:#FAEEDA; --amber-s:#854F0B; --amber-t:#633806;
+  --market-bg:#FFF7F0; --market-s:#E8620F; --market-t:#9A3A08;
 }
+html, body { height: 100%; }
+body { font-family:'Outfit',sans-serif; background:var(--paper2); color:var(--ink); font-size:18px; line-height:1.6; }
 
-body {
-  font-family: 'Outfit', sans-serif;
-  background: var(--paper2);
-  color: var(--ink);
-  font-size: 18px;
-  line-height: 1.6;
-}
+/* HEADER */
+.hdr { background:var(--ink); padding:2.5rem 3rem 2rem; position:relative; overflow:hidden; }
+.hdr::before { content:''; position:absolute; top:-80px; right:-80px; width:320px; height:320px; border-radius:50%; background:var(--accent); opacity:.12; pointer-events:none; }
+.eyebrow { font-family:'DM Mono',monospace; font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent2); margin-bottom:.5rem; }
+.hdr h1 { font-family:'DM Serif Display',serif; font-size:3rem; color:#fff; line-height:1.1; }
+.hdr h1 em { color:var(--accent2); font-style:italic; }
+.hdr-sub { color:#9a9690; font-size:1rem; margin-top:.4rem; max-width:600px; }
+.tags { display:flex; gap:8px; margin-top:.9rem; flex-wrap:wrap; }
+.tag { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.12em; padding:4px 12px; border-radius:3px; background:rgba(255,255,255,.08); color:rgba(255,255,255,.45); text-transform:uppercase; }
+.tag.on { background:var(--accent); color:#fff; }
 
-/* ── HEADER ── */
-.hdr {
-  background: var(--ink);
-  padding: 2.5rem 3rem 2rem;
-  position: relative;
-  overflow: hidden;
-}
-.hdr::before {
-  content: '';
-  position: absolute;
-  top: -80px; right: -80px;
-  width: 320px; height: 320px;
-  border-radius: 50%;
-  background: var(--accent);
-  opacity: .12;
-  pointer-events: none;
-}
-.eyebrow {
-  font-family: 'DM Mono', monospace;
-  font-size: 12px;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  color: var(--accent2);
-  margin-bottom: .5rem;
-}
-.hdr h1 {
-  font-family: 'DM Serif Display', serif;
-  font-size: 3rem;
-  color: #fff;
-  line-height: 1.1;
-}
-.hdr h1 em { color: var(--accent2); font-style: italic; }
-.hdr-sub {
-  color: #9a9690;
-  font-size: 1rem;
-  margin-top: .4rem;
-  max-width: 600px;
-}
-.tags { display: flex; gap: 8px; margin-top: .9rem; flex-wrap: wrap; }
-.tag {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  letter-spacing: .12em;
-  padding: 4px 12px;
-  border-radius: 3px;
-  background: rgba(255,255,255,.08);
-  color: rgba(255,255,255,.45);
-  text-transform: uppercase;
-}
-.tag.on { background: var(--accent); color: #fff; }
+/* TABS */
+.tabs { background:var(--ink); border-top:1px solid rgba(255,255,255,.08); display:flex; padding:0 3rem; position:sticky; top:0; z-index:100; }
+.tbtn { font-family:'DM Mono',monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase; padding:14px 20px; border:none; background:none; color:rgba(255,255,255,.35); cursor:pointer; border-bottom:3px solid transparent; transition:all .15s; }
+.tbtn:hover { color:rgba(255,255,255,.75); }
+.tbtn.active { color:#fff; border-bottom-color:var(--accent); }
 
-/* ── TABS ── */
-.tabs {
-  background: var(--ink);
-  border-top: 1px solid rgba(255,255,255,.08);
-  display: flex;
-  padding: 0 3rem;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-.tbtn {
-  font-family: 'DM Mono', monospace;
-  font-size: 12px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  padding: 14px 20px;
-  border: none;
-  background: none;
-  color: rgba(255,255,255,.35);
-  cursor: pointer;
-  border-bottom: 3px solid transparent;
-  transition: all .15s;
-}
-.tbtn:hover { color: rgba(255,255,255,.75); }
-.tbtn.active { color: #fff; border-bottom-color: var(--accent); }
+/* PANELS */
+.panel { display:none; }
+.panel.active { display:block; }
 
-/* ── PANELS ── */
-.panel { display: none; }
-.panel.active { display: block; }
+/* KILL CHAIN NAV */
+.kc-phasenav { background:var(--paper); border-bottom:2px solid var(--paper3); display:flex; align-items:center; padding:0 3rem; overflow-x:auto; position:sticky; top:49px; z-index:90; }
+.kc-phasenav::-webkit-scrollbar { height:3px; }
+.kc-phasenav::-webkit-scrollbar-thumb { background:var(--paper3); }
+.phase-tab { font-family:'DM Mono',monospace; font-size:12px; letter-spacing:.07em; text-transform:uppercase; padding:16px 20px; cursor:pointer; border-bottom:3px solid transparent; color:var(--ink3); white-space:nowrap; transition:all .12s; margin-bottom:-2px; }
+.phase-tab:hover { color:var(--ink2); }
+.phase-tab.active { color:var(--accent); border-bottom-color:var(--accent); font-weight:500; }
+.kc-nav-btns { margin-left:auto; display:flex; align-items:center; gap:10px; padding-left:2rem; flex-shrink:0; }
+.nb { font-family:'DM Mono',monospace; font-size:14px; padding:8px 20px; border-radius:6px; border:1.5px solid var(--paper3); background:var(--paper2); color:var(--ink2); cursor:pointer; transition:all .12s; }
+.nb:hover { border-color:var(--accent); color:var(--accent); }
+.nctr { font-family:'DM Mono',monospace; font-size:13px; color:var(--ink3); min-width:36px; text-align:center; }
 
-/* ════════════════════════
-   KILL CHAIN
-════════════════════════ */
+/* KILL CHAIN LAYOUT */
+.kc-phase { display:grid; grid-template-columns:1fr 420px; gap:0; min-height:calc(100vh - 180px); }
 
-/* navegação de fases */
-.kc-phasenav {
-  background: var(--paper);
-  border-bottom: 2px solid var(--paper3);
-  display: flex;
-  align-items: center;
-  gap: 0;
-  padding: 0 3rem;
-  overflow-x: auto;
-  position: sticky;
-  top: 49px;
-  z-index: 90;
-}
-.kc-phasenav::-webkit-scrollbar { height: 3px; }
-.kc-phasenav::-webkit-scrollbar-thumb { background: var(--paper3); }
+.kc-left { padding:2.5rem 3rem; border-right:1px solid var(--paper3); display:flex; flex-direction:column; gap:2rem; }
 
-.phase-tab {
-  font-family: 'DM Mono', monospace;
-  font-size: 12px;
-  letter-spacing: .07em;
-  text-transform: uppercase;
-  padding: 16px 20px;
-  cursor: pointer;
-  border-bottom: 3px solid transparent;
-  color: var(--ink3);
-  white-space: nowrap;
-  transition: all .12s;
-  margin-bottom: -2px;
-}
-.phase-tab:hover { color: var(--ink2); }
-.phase-tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 500; }
+.phase-num { font-family:'DM Serif Display',serif; font-size:5rem; color:var(--paper3); line-height:1; float:left; margin-right:.75rem; margin-top:-.5rem; }
+.phase-en { font-family:'DM Mono',monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:.2rem; }
+.phase-name { font-family:'DM Serif Display',serif; font-size:2.4rem; color:var(--ink); line-height:1.1; }
+.phase-desc { font-size:1.05rem; color:var(--ink2); line-height:1.7; margin-top:.75rem; clear:both; }
 
-.kc-nav-btns {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding-left: 2rem;
-  flex-shrink: 0;
-}
-.nb {
-  font-family: 'DM Mono', monospace;
-  font-size: 14px;
-  padding: 8px 20px;
-  border-radius: 6px;
-  border: 1.5px solid var(--paper3);
-  background: var(--paper2);
-  color: var(--ink2);
-  cursor: pointer;
-  transition: all .12s;
-}
-.nb:hover { border-color: var(--accent); color: var(--accent); }
-.nctr {
-  font-family: 'DM Mono', monospace;
-  font-size: 13px;
-  color: var(--ink3);
-  min-width: 36px;
-  text-align: center;
-}
+.sec-lbl { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink3); margin-bottom:1rem; }
 
-/* fase layout */
-.kc-phase {
-  display: grid;
-  grid-template-columns: 1fr 420px;
-  gap: 0;
-  min-height: calc(100vh - 180px);
-}
+.vtx-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.vtx-card { border-radius:10px; padding:1.1rem 1.25rem; display:flex; flex-direction:column; gap:.4rem; }
+.vtx-card.v-co { background:var(--coral-bg); border:1.5px solid var(--coral-s); }
+.vtx-card.v-pu { background:var(--purple-bg); border:1.5px solid var(--purple-s); }
+.vtx-card.v-te { background:var(--teal-bg); border:1.5px solid var(--teal-s); }
+.vtx-card.v-am { background:var(--amber-bg); border:1.5px solid var(--amber-s); }
+.vtx-label { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; font-weight:500; }
+.vtx-card.v-co .vtx-label { color:var(--coral-t); }
+.vtx-card.v-pu .vtx-label { color:var(--purple-t); }
+.vtx-card.v-te .vtx-label { color:var(--teal-t); }
+.vtx-card.v-am .vtx-label { color:var(--amber-t); }
+.vtx-val { font-size:1rem; color:var(--ink); line-height:1.45; }
 
-.kc-left {
-  padding: 2.5rem 3rem;
-  border-right: 1px solid var(--paper3);
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
+.relbox { background:var(--accent-bg); border-left:4px solid var(--accent); border-radius:0 8px 8px 0; padding:1rem 1.25rem; }
+.rel-lbl { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:.35rem; }
+.rel-txt { font-size:1rem; color:var(--ink2); line-height:1.55; }
 
-/* cabeçalho da fase */
-.phase-head {}
-.phase-num {
-  font-family: 'DM Serif Display', serif;
-  font-size: 5rem;
-  color: var(--paper3);
-  line-height: 1;
-  float: left;
-  margin-right: .75rem;
-  margin-top: -.5rem;
-}
-.phase-en {
-  font-family: 'DM Mono', monospace;
-  font-size: 12px;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: .2rem;
-}
-.phase-name {
-  font-family: 'DM Serif Display', serif;
-  font-size: 2.4rem;
-  color: var(--ink);
-  line-height: 1.1;
-}
-.phase-desc {
-  font-size: 1.05rem;
-  color: var(--ink2);
-  line-height: 1.7;
-  margin-top: .75rem;
-  clear: both;
-}
+/* CHIPS — duas variedades */
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:.75rem; }
+.chip { font-family:'DM Mono',monospace; font-size:.85rem; padding:5px 12px; background:var(--paper); border:1.5px solid var(--paper3); border-radius:6px; color:var(--ink2); }
+.chip-market { font-family:'DM Mono',monospace; font-size:.85rem; padding:5px 12px; background:var(--market-bg); border:1.5px solid var(--market-s); border-radius:6px; color:var(--market-t); }
 
-/* vértices em grid 2x2 */
-.vtx-section {}
-.sec-lbl {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: var(--ink3);
-  margin-bottom: 1rem;
-}
-.vtx-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-}
-.vtx-card {
-  border-radius: 10px;
-  padding: 1.1rem 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: .4rem;
-}
-.vtx-card.v-co { background: var(--coral-bg); border: 1.5px solid var(--coral-s); }
-.vtx-card.v-pu { background: var(--purple-bg); border: 1.5px solid var(--purple-s); }
-.vtx-card.v-te { background: var(--teal-bg); border: 1.5px solid var(--teal-s); }
-.vtx-card.v-am { background: var(--amber-bg); border: 1.5px solid var(--amber-s); }
-.vtx-label {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  font-weight: 500;
-}
-.vtx-card.v-co .vtx-label { color: var(--coral-t); }
-.vtx-card.v-pu .vtx-label { color: var(--purple-t); }
-.vtx-card.v-te .vtx-label { color: var(--teal-t); }
-.vtx-card.v-am .vtx-label { color: var(--amber-t); }
-.vtx-val {
-  font-size: 1rem;
-  color: var(--ink);
-  line-height: 1.45;
-}
+/* legenda chips */
+.chip-legend { display:flex; gap:1.25rem; align-items:center; margin-bottom:.5rem; flex-wrap:wrap; }
+.cl-item { display:flex; align-items:center; gap:.4rem; font-size:.8rem; color:var(--ink3); }
+.cl-dot { width:10px; height:10px; border-radius:2px; flex-shrink:0; }
 
-/* relação ativa */
-.relbox {
-  background: var(--accent-bg);
-  border-left: 4px solid var(--accent);
-  border-radius: 0 8px 8px 0;
-  padding: 1rem 1.25rem;
-}
-.rel-lbl {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: .35rem;
-}
-.rel-txt { font-size: 1rem; color: var(--ink2); line-height: 1.55; }
+/* COLUNA DIREITA — diamante */
+.kc-right { background:var(--paper2); padding:2.5rem 2rem; display:flex; flex-direction:column; align-items:center; gap:2rem; position:sticky; top:100px; align-self:start; }
+.kc-right svg { width:100%; max-width:360px; }
+.rel-legend-title { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink3); margin-bottom:.75rem; }
+.rel-list { display:flex; flex-direction:column; gap:.5rem; }
+.rel-item { font-size:.95rem; color:var(--ink2); line-height:1.4; display:flex; gap:.5rem; align-items:flex-start; }
+.rel-arrow { color:var(--accent); font-weight:600; flex-shrink:0; }
 
-/* IoCs */
-.ioc-section {}
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: .75rem; }
-.chip {
-  font-family: 'DM Mono', monospace;
-  font-size: .9rem;
-  padding: 6px 14px;
-  background: var(--paper);
-  border: 1.5px solid var(--paper3);
-  border-radius: 6px;
-  color: var(--ink2);
-}
+/* METODOLOGIA */
+.mf-wrap { display:grid; grid-template-columns:280px 1fr; min-height:calc(100vh - 120px); }
+.mf-side { background:var(--paper); border-right:1px solid var(--paper3); padding:1rem; display:flex; flex-direction:column; gap:4px; position:sticky; top:49px; align-self:start; max-height:calc(100vh - 49px); overflow-y:auto; }
+.ms-btn { padding:.85rem 1rem; border-radius:8px; cursor:pointer; border:1.5px solid transparent; transition:all .12s; display:flex; align-items:center; gap:.85rem; }
+.ms-btn:hover { background:var(--paper2); }
+.ms-btn.active { background:var(--accent-bg); border-color:var(--accent); }
+.ms-n { font-family:'DM Mono',monospace; font-size:11px; font-weight:500; background:var(--ink); color:rgba(255,255,255,.4); border-radius:4px; padding:2px 8px; flex-shrink:0; min-width:32px; text-align:center; }
+.ms-btn.active .ms-n { background:var(--accent); color:#fff; }
+.ms-name { font-size:.95rem; font-weight:500; color:var(--ink); line-height:1.3; }
 
-/* coluna direita — diamante */
-.kc-right {
-  background: var(--paper2);
-  padding: 2.5rem 2rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2rem;
-  position: sticky;
-  top: 100px;
-  align-self: start;
-}
-.kc-right svg { width: 100%; max-width: 360px; }
+.mf-detail { padding:3rem 4rem; }
+.mf-intro { background:var(--paper); border-left:4px solid var(--accent); border-radius:0 8px 8px 0; padding:1.25rem 1.5rem; font-size:1rem; color:var(--ink2); line-height:1.75; margin-bottom:3rem; }
+.mf-intro strong { color:var(--accent); }
 
-.rel-legend {}
-.rel-legend-title {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--ink3);
-  margin-bottom: .75rem;
-}
-.rel-list { display: flex; flex-direction: column; gap: .5rem; }
-.rel-item {
-  font-size: .95rem;
-  color: var(--ink2);
-  line-height: 1.4;
-  display: flex;
-  gap: .5rem;
-  align-items: flex-start;
-}
-.rel-arrow { color: var(--accent); font-weight: 600; flex-shrink: 0; }
+.sd-eye { font-family:'DM Mono',monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); }
+.sd-ttl { font-family:'DM Serif Display',serif; font-size:2.5rem; color:var(--ink); margin-top:.25rem; margin-bottom:.85rem; line-height:1.1; }
+.sd-dsc { font-size:1.05rem; color:var(--ink2); line-height:1.75; border-left:4px solid var(--paper3); padding-left:1.25rem; margin-bottom:2rem; }
+.sd-slbl { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink3); margin-bottom:.85rem; margin-top:2rem; }
+.sd-items { display:flex; flex-direction:column; gap:.65rem; }
+.sd-item { display:flex; align-items:flex-start; gap:.75rem; font-size:1rem; color:var(--ink2); line-height:1.6; }
+.sd-dot { width:8px; height:8px; border-radius:50%; background:var(--accent); flex-shrink:0; margin-top:8px; }
 
-/* ════════════════════════
-   METODOLOGIA FUNCIONAL
-════════════════════════ */
-.mf-wrap {
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  min-height: calc(100vh - 120px);
-}
+/* bloco de ferramentas com duas camadas */
+.tools-block { margin-top:2rem; background:var(--paper); border-radius:10px; overflow:hidden; border:1px solid var(--paper3); }
+.tools-header { padding:1rem 1.25rem .75rem; border-bottom:1px solid var(--paper3); display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap; }
+.tools-title { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink3); }
+.tools-legend { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin-left:auto; }
+.tl-item { display:flex; align-items:center; gap:.4rem; font-size:.8rem; color:var(--ink3); font-family:'DM Mono',monospace; }
+.tl-dot { width:9px; height:9px; border-radius:2px; flex-shrink:0; }
+.tools-apostila { padding:1rem 1.25rem; border-bottom:1px solid var(--paper3); }
+.tools-apostila-lbl { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink3); margin-bottom:.6rem; }
+.tools-market { padding:1rem 1.25rem; background:var(--market-bg); }
+.tools-market-lbl { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--market-t); margin-bottom:.6rem; }
 
-.mf-side {
-  background: var(--paper);
-  border-right: 1px solid var(--paper3);
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  position: sticky;
-  top: 49px;
-  align-self: start;
-  max-height: calc(100vh - 49px);
-  overflow-y: auto;
-}
-.ms-btn {
-  padding: .85rem 1rem;
-  border-radius: 8px;
-  cursor: pointer;
-  border: 1.5px solid transparent;
-  transition: all .12s;
-  display: flex;
-  align-items: center;
-  gap: .85rem;
-}
-.ms-btn:hover { background: var(--paper2); }
-.ms-btn.active { background: var(--accent-bg); border-color: var(--accent); }
-.ms-n {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  font-weight: 500;
-  background: var(--ink);
-  color: rgba(255,255,255,.4);
-  border-radius: 4px;
-  padding: 2px 8px;
-  flex-shrink: 0;
-  min-width: 32px;
-  text-align: center;
-}
-.ms-btn.active .ms-n { background: var(--accent); color: #fff; }
-.ms-name { font-size: .95rem; font-weight: 500; color: var(--ink); line-height: 1.3; }
-
-.mf-detail { padding: 3rem 4rem; }
-
-.mf-intro {
-  background: var(--paper);
-  border-left: 4px solid var(--accent);
-  border-radius: 0 8px 8px 0;
-  padding: 1.25rem 1.5rem;
-  font-size: 1rem;
-  color: var(--ink2);
-  line-height: 1.75;
-  margin-bottom: 3rem;
-}
-.mf-intro strong { color: var(--accent); }
-
-.sd-eye {
-  font-family: 'DM Mono', monospace;
-  font-size: 12px;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-.sd-ttl {
-  font-family: 'DM Serif Display', serif;
-  font-size: 2.5rem;
-  color: var(--ink);
-  margin-top: .25rem;
-  margin-bottom: .85rem;
-  line-height: 1.1;
-}
-.sd-dsc {
-  font-size: 1.05rem;
-  color: var(--ink2);
-  line-height: 1.75;
-  border-left: 4px solid var(--paper3);
-  padding-left: 1.25rem;
-  margin-bottom: 2rem;
-}
-.sd-slbl {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: var(--ink3);
-  margin-bottom: .85rem;
-  margin-top: 2rem;
-}
-.sd-items { display: flex; flex-direction: column; gap: .65rem; }
-.sd-item {
-  display: flex;
-  align-items: flex-start;
-  gap: .75rem;
-  font-size: 1rem;
-  color: var(--ink2);
-  line-height: 1.6;
-}
-.sd-dot {
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  flex-shrink: 0;
-  margin-top: 8px;
-}
-.kc-ref {
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  font-family: 'DM Mono', monospace;
-  font-size: .9rem;
-  background: var(--ink);
-  color: #fff;
-  padding: 6px 16px;
-  border-radius: 6px;
-  margin-top: 2rem;
-}
-.kc-ref span { color: var(--accent2); }
+.kc-ref { display:inline-flex; align-items:center; gap:.5rem; font-family:'DM Mono',monospace; font-size:.9rem; background:var(--ink); color:#fff; padding:6px 16px; border-radius:6px; margin-top:2rem; }
+.kc-ref span { color:var(--accent2); }
 </style>
 </head>
 <body>
@@ -465,11 +145,8 @@ body {
   <h1>Guia de Investigação <em>Digital Completo</em></h1>
   <p class="hdr-sub">Kill Chain + Modelo Diamante + Metodologia Funcional Forense. Do ataque à evidência, do escopo ao laudo.</p>
   <div class="tags">
-    <span class="tag on">DFIR</span>
-    <span class="tag on">RIF</span>
-    <span class="tag">Blue Team</span>
-    <span class="tag">CTI</span>
-    <span class="tag">Forense</span>
+    <span class="tag on">DFIR</span><span class="tag on">RIF</span>
+    <span class="tag">Blue Team</span><span class="tag">CTI</span><span class="tag">Forense</span>
   </div>
 </div>
 
@@ -490,35 +167,21 @@ body {
 
   <div class="kc-phase">
     <div class="kc-left">
-      <div class="phase-head">
+      <div>
         <div class="phase-num" id="kc-num">01</div>
         <div class="phase-en" id="kc-en"></div>
         <div class="phase-name" id="kc-name"></div>
         <div class="phase-desc" id="kc-desc"></div>
       </div>
-
-      <div class="vtx-section">
+      <div>
         <div class="sec-lbl">Vértices do diamante</div>
         <div class="vtx-grid">
-          <div class="vtx-card v-co">
-            <div class="vtx-label">Adversário</div>
-            <div class="vtx-val" id="kc-adv"></div>
-          </div>
-          <div class="vtx-card v-pu">
-            <div class="vtx-label">Capacidade</div>
-            <div class="vtx-val" id="kc-cap"></div>
-          </div>
-          <div class="vtx-card v-te">
-            <div class="vtx-label">Infraestrutura</div>
-            <div class="vtx-val" id="kc-inf"></div>
-          </div>
-          <div class="vtx-card v-am">
-            <div class="vtx-label">Vítima</div>
-            <div class="vtx-val" id="kc-vit"></div>
-          </div>
+          <div class="vtx-card v-co"><div class="vtx-label">Adversário</div><div class="vtx-val" id="kc-adv"></div></div>
+          <div class="vtx-card v-pu"><div class="vtx-label">Capacidade</div><div class="vtx-val" id="kc-cap"></div></div>
+          <div class="vtx-card v-te"><div class="vtx-label">Infraestrutura</div><div class="vtx-val" id="kc-inf"></div></div>
+          <div class="vtx-card v-am"><div class="vtx-label">Vítima</div><div class="vtx-val" id="kc-vit"></div></div>
         </div>
       </div>
-
       <div>
         <div class="sec-lbl">Relação ativa nesta fase</div>
         <div class="relbox">
@@ -526,8 +189,7 @@ body {
           <div class="rel-txt" id="kc-rel"></div>
         </div>
       </div>
-
-      <div class="ioc-section">
+      <div>
         <div class="sec-lbl">IoCs típicos</div>
         <div class="chips" id="kc-iocs"></div>
       </div>
@@ -540,36 +202,17 @@ body {
         <line x1="298" y1="204" x2="180" y2="330" stroke="#c8c3bb" stroke-width="1.5"/>
         <line x1="62" y1="204" x2="180" y2="330" stroke="#c8c3bb" stroke-width="1.5"/>
         <line x1="94" y1="200" x2="266" y2="200" stroke="#c8c3bb" stroke-width="1" stroke-dasharray="6 5"/>
-
         <text x="180" y="138" text-anchor="middle" font-family="DM Mono,monospace" font-size="13" fill="#a09b95">desenvolver</text>
         <text x="84" y="146" text-anchor="middle" font-family="DM Mono,monospace" font-size="13" fill="#a09b95">usar</text>
         <text x="282" y="256" text-anchor="middle" font-family="DM Mono,monospace" font-size="13" fill="#a09b95">explorar</text>
         <text x="72" y="256" text-anchor="middle" font-family="DM Mono,monospace" font-size="13" fill="#a09b95">impl.</text>
         <text x="180" y="208" text-anchor="middle" font-family="DM Mono,monospace" font-size="13" fill="#a09b95">conectar</text>
-
-        <g id="sv-adv">
-          <rect x="100" y="20" width="160" height="60" rx="10" stroke-width="1.5"/>
-          <text x="180" y="43" text-anchor="middle" dominant-baseline="central" font-family="Outfit,sans-serif" font-size="17" font-weight="600">Adversário</text>
-          <text id="sv-adv-t" x="180" y="64" text-anchor="middle" dominant-baseline="central" font-family="DM Mono,monospace" font-size="12"></text>
-        </g>
-        <g id="sv-cap">
-          <rect x="252" y="174" width="104" height="56" rx="10" stroke-width="1.5"/>
-          <text x="304" y="196" text-anchor="middle" dominant-baseline="central" font-family="Outfit,sans-serif" font-size="17" font-weight="600">Capac.</text>
-          <text id="sv-cap-t" x="304" y="217" text-anchor="middle" dominant-baseline="central" font-family="DM Mono,monospace" font-size="12"></text>
-        </g>
-        <g id="sv-inf">
-          <rect x="4" y="174" width="104" height="56" rx="10" stroke-width="1.5"/>
-          <text x="56" y="196" text-anchor="middle" dominant-baseline="central" font-family="Outfit,sans-serif" font-size="17" font-weight="600">Infra.</text>
-          <text id="sv-inf-t" x="56" y="217" text-anchor="middle" dominant-baseline="central" font-family="DM Mono,monospace" font-size="12"></text>
-        </g>
-        <g id="sv-vit">
-          <rect x="100" y="330" width="160" height="60" rx="10" stroke-width="1.5"/>
-          <text x="180" y="353" text-anchor="middle" dominant-baseline="central" font-family="Outfit,sans-serif" font-size="17" font-weight="600">Vítima</text>
-          <text id="sv-vit-t" x="180" y="374" text-anchor="middle" dominant-baseline="central" font-family="DM Mono,monospace" font-size="12"></text>
-        </g>
+        <g id="sv-adv"><rect x="100" y="20" width="160" height="60" rx="10" stroke-width="1.5"/><text x="180" y="43" text-anchor="middle" dominant-baseline="central" font-family="Outfit,sans-serif" font-size="17" font-weight="600">Adversário</text><text id="sv-adv-t" x="180" y="64" text-anchor="middle" dominant-baseline="central" font-family="DM Mono,monospace" font-size="12"></text></g>
+        <g id="sv-cap"><rect x="252" y="174" width="104" height="56" rx="10" stroke-width="1.5"/><text x="304" y="196" text-anchor="middle" dominant-baseline="central" font-family="Outfit,sans-serif" font-size="17" font-weight="600">Capac.</text><text id="sv-cap-t" x="304" y="217" text-anchor="middle" dominant-baseline="central" font-family="DM Mono,monospace" font-size="12"></text></g>
+        <g id="sv-inf"><rect x="4" y="174" width="104" height="56" rx="10" stroke-width="1.5"/><text x="56" y="196" text-anchor="middle" dominant-baseline="central" font-family="Outfit,sans-serif" font-size="17" font-weight="600">Infra.</text><text id="sv-inf-t" x="56" y="217" text-anchor="middle" dominant-baseline="central" font-family="DM Mono,monospace" font-size="12"></text></g>
+        <g id="sv-vit"><rect x="100" y="330" width="160" height="60" rx="10" stroke-width="1.5"/><text x="180" y="353" text-anchor="middle" dominant-baseline="central" font-family="Outfit,sans-serif" font-size="17" font-weight="600">Vítima</text><text id="sv-vit-t" x="180" y="374" text-anchor="middle" dominant-baseline="central" font-family="DM Mono,monospace" font-size="12"></text></g>
       </svg>
-
-      <div class="rel-legend">
+      <div>
         <div class="rel-legend-title">5 relações fixas do modelo</div>
         <div class="rel-list">
           <div class="rel-item"><span class="rel-arrow">→</span>Adversário <strong>usa</strong> infraestrutura</div>
@@ -589,16 +232,31 @@ body {
     <div class="mf-side" id="mf-side"></div>
     <div class="mf-detail">
       <div class="mf-intro">
-        A <strong>Metodologia Funcional de Investigação Forense Digital</strong> testa hipóteses por evidências em <strong>10 etapas específicas</strong>, garantindo que os dados coletados sejam analisados corretamente e que as conclusões apoiem ou refutem a hipótese inicial. Baseado no currículo HdB Especializado (ESR M1/M3).
+        A <strong>Metodologia Funcional de Investigação Forense Digital</strong> testa hipóteses por evidências em <strong>10 etapas específicas</strong>. Cada etapa lista ferramentas em duas camadas: as ensinadas na apostila HdB e as mais usadas no mercado em 2025.
       </div>
       <div class="sd-eye" id="sd-eye"></div>
       <div class="sd-ttl" id="sd-ttl"></div>
       <div class="sd-dsc" id="sd-dsc"></div>
       <div class="sd-slbl">Pontos de atenção</div>
       <div class="sd-items" id="sd-items"></div>
-      <div id="sd-tw" style="display:none">
-        <div class="sd-slbl">Ferramentas</div>
-        <div class="chips" id="sd-tools"></div>
+      <div id="sd-tools-block" style="display:none">
+        <div class="tools-block">
+          <div class="tools-header">
+            <span class="tools-title">Ferramentas</span>
+            <div class="tools-legend">
+              <div class="tl-item"><div class="tl-dot" style="background:var(--paper3);border:1.5px solid var(--ink3)"></div>Apostila HdB</div>
+              <div class="tl-item"><div class="tl-dot" style="background:var(--market-s)"></div>Mercado 2025</div>
+            </div>
+          </div>
+          <div class="tools-apostila">
+            <div class="tools-apostila-lbl">Apostila HdB</div>
+            <div class="chips" id="sd-tools-apostila"></div>
+          </div>
+          <div class="tools-market" id="sd-market-wrap">
+            <div class="tools-market-lbl">Mercado 2025</div>
+            <div class="chips" id="sd-tools-market"></div>
+          </div>
+        </div>
       </div>
       <div id="sd-kw" style="display:none">
         <div class="kc-ref">Kill Chain <span id="sd-kc"></span></div>
@@ -616,11 +274,11 @@ function sw(id, btn) {
   window.scrollTo(0, 0);
 }
 
-/* ── KILL CHAIN DATA ── */
+/* ── KILL CHAIN ── */
 const KC = [
   { num:'01', en:'Reconnaissance', name:'Reconhecimento', desc:'O adversário mapeia a superfície de ataque antes de agir. OSINT, scan passivo, análise de infraestrutura exposta. A vítima ainda não percebe que está sendo estudada.', adv:'Identidade desconhecida; apenas a origem dos scans é visível', cap:'Shodan, Nmap, OSINT, Google dorks, Maltego', inf:'IPs de origem dos scans, VPNs do atacante', vit:'Sistemas expostos, funcionários identificados', rel:'Adversário → usa → Infraestrutura (scan a partir de seus próprios IPs)', iocs:['IP de scan externo','User-agent de crawler','DNS massivo','WHOIS repetido','Probe 80/443','robots.txt acessado'] },
-  { num:'02', en:'Weaponization', name:'Armamento', desc:'O adversário cria ou adapta a arma. Desenvolve o malware, configura o servidor C2, prepara o exploit para a CVE identificada no reconhecimento. A vítima ainda não foi tocada.', adv:'Desenvolve ou compra capacidade ofensiva', cap:'Exploit compilado, payload, implante customizado', inf:'Domínio C2 registrado, VPS alugado, certificado TLS criado', vit:'Ainda não impactada nesta fase', rel:'Adversário → desenvolve → Capacidade · Adversário → usa → Infraestrutura', iocs:['Domínio registrado recentemente','Cert TLS auto-assinado','Hash de malware novo','Strings em binário suspeito','Padrão de beacon configurado'] },
-  { num:'03', en:'Delivery', name:'Entrega', desc:'O payload chega ao alvo. Phishing, e-mail malicioso, drive-by, watering hole. É o primeiro contato real entre a infraestrutura do atacante e a vítima.', adv:'Envia o vetor de entrega ao alvo', cap:'E-mail de phishing, documento com macro, link malicioso', inf:'Servidor de envio, domínio spoofado, CDN abusado', vit:'Caixa de e-mail, browser ou endpoint que recebe o payload', rel:'Infraestrutura → implementar → Vítima (entrega direta do payload)', iocs:['Anexo suspeito','URL encurtada','Domínio spoofado','SPF/DKIM inválido','Macro VBA','Drive-by link'] },
+  { num:'02', en:'Weaponization', name:'Armamento', desc:'O adversário cria ou adapta a arma. Desenvolve o malware, configura o servidor C2, prepara o exploit para a CVE identificada. A vítima ainda não foi tocada.', adv:'Desenvolve ou compra capacidade ofensiva', cap:'Exploit compilado, payload, implante customizado', inf:'Domínio C2 registrado, VPS alugado, certificado TLS criado', vit:'Ainda não impactada nesta fase', rel:'Adversário → desenvolve → Capacidade · Adversário → usa → Infraestrutura', iocs:['Domínio registrado recentemente','Cert TLS auto-assinado','Hash de malware novo','Strings em binário suspeito','Padrão de beacon configurado'] },
+  { num:'03', en:'Delivery', name:'Entrega', desc:'O payload chega ao alvo. Phishing, e-mail malicioso, drive-by, watering hole. Primeiro contato real entre a infraestrutura do atacante e a vítima.', adv:'Envia o vetor de entrega ao alvo', cap:'E-mail de phishing, documento com macro, link malicioso', inf:'Servidor de envio, domínio spoofado, CDN abusado', vit:'Caixa de e-mail, browser ou endpoint que recebe o payload', rel:'Infraestrutura → implementar → Vítima (entrega direta do payload)', iocs:['Anexo suspeito','URL encurtada','Domínio spoofado','SPF/DKIM inválido','Macro VBA','Drive-by link'] },
   { num:'04', en:'Exploitation', name:'Exploração', desc:'A carga é acionada. O usuário clica, o exploit roda, a vulnerabilidade é disparada. Código do atacante executa pela primeira vez no sistema da vítima.', adv:'Aciona ou aguarda execução do exploit', cap:'CVE explorada, shellcode, macro em execução', inf:'C2 aguardando primeiro beacon pós-exploração', vit:'Vulnerabilidade explorada, processo comprometido', rel:'Capacidade → explorar → Vítima (exploit atinge a vulnerabilidade)', iocs:['Processo filho anômalo','PowerShell encoded','WMI suspeito','Crash de aplicativo','LOLBin com payload','Injeção de processo'] },
   { num:'05', en:'Installation', name:'Instalação', desc:'Persistência garantida. RAT instalado, backdoor configurado, scheduled task ou chave de registro criada. Objetivo: sobreviver a reboots e manter acesso contínuo.', adv:'Executa mecanismo de persistência remota', cap:'RAT, backdoor, DLL hijack, serviço malicioso', inf:'C2 recebe primeiro beacon de persistência', vit:'Host com persistência estabelecida', rel:'Capacidade → explorar + Infraestrutura → conectar (canal C2 iniciado)', iocs:['Novo serviço Windows','Run/RunOnce modificado','Scheduled task suspeita','DLL em dir. incomum','Autorun anômalo'] },
   { num:'06', en:'Command & Control', name:'Comando e Controle', desc:'Canal ativo entre atacante e host comprometido. Beaconing periódico, tunelamento DNS ou HTTPS disfarçado. O atacante opera remotamente como se estivesse local.', adv:'Operador remoto enviando comandos via C2', cap:'Protocolo C2, beacon, tunelamento DNS/HTTPS', inf:'Domínio/IP C2, proxy, domínio DGA gerado', vit:'Host enviando heartbeat periódico ao C2', rel:'Infraestrutura → conectar → Capacidade (canal bidirecional ativo)', iocs:['Beaconing periódico','HTTPS a IP sem SNI','DNS para domínio DGA','Pacote de tamanho fixo','JA3 hash suspeito','User-agent incomum'] },
@@ -628,16 +286,14 @@ const KC = [
 ];
 
 let kcI = 0;
-
 function vtx(id, bg, s, t, label) {
   const g = document.getElementById(id);
-  const r = g.querySelector('rect');
-  r.style.fill = bg; r.style.stroke = s;
+  g.querySelector('rect').style.fill = bg;
+  g.querySelector('rect').style.stroke = s;
   const tx = document.getElementById(id + '-t');
   if (tx) { tx.textContent = label; tx.style.fill = t; }
   g.querySelectorAll('text:not([id])').forEach(m => m.style.fill = t);
 }
-
 function kcR() {
   const p = KC[kcI];
   document.getElementById('kc-num').textContent = p.num;
@@ -651,15 +307,13 @@ function kcR() {
   document.getElementById('kc-rel').textContent = p.rel;
   document.getElementById('kc-ctr').textContent = `${kcI + 1} / 7`;
   document.getElementById('kc-iocs').innerHTML = p.iocs.map(i => `<span class="chip">${i}</span>`).join('');
-  vtx('sv-adv', '#FAECE7', '#993C1D', '#712B13', p.en.split(' ')[0].substring(0, 9));
-  vtx('sv-cap', '#EEEDFE', '#534AB7', '#3C3489', 'Exploit');
-  vtx('sv-inf', '#E1F5EE', '#0F6E56', '#085041', 'C2 / IP');
-  vtx('sv-vit', '#FAEEDA', '#854F0B', '#633806', 'Alvo');
+  vtx('sv-adv','#FAECE7','#993C1D','#712B13', p.en.split(' ')[0].substring(0,9));
+  vtx('sv-cap','#EEEDFE','#534AB7','#3C3489','Exploit');
+  vtx('sv-inf','#E1F5EE','#0F6E56','#085041','C2 / IP');
+  vtx('sv-vit','#FAEEDA','#854F0B','#633806','Alvo');
   document.querySelectorAll('.phase-tab').forEach((el, i) => el.classList.toggle('active', i === kcI));
 }
-
-function kcGo(d) { kcI = (kcI + d + 7) % 7; kcR(); window.scrollTo(0, 0); }
-
+function kcGo(d) { kcI = (kcI + d + 7) % 7; kcR(); window.scrollTo(0,0); }
 const nav = document.getElementById('kc-phasenav');
 const btns = nav.querySelector('.kc-nav-btns');
 KC.forEach((p, i) => {
@@ -671,22 +325,80 @@ KC.forEach((p, i) => {
 });
 kcR();
 
-/* ── METODOLOGIA DATA ── */
+/* ── METODOLOGIA ── */
 const MF = [
-  { num:'01', name:'Identificação e escopo', desc:'Tudo começa quando você percebe que "algo está errado". Analisar os dados disponíveis para identificar sistemas envolvidos e estabelecer o escopo antes de qualquer coleta.', items:['Determinar quais sistemas podem estar comprometidos','Definir tipo do incidente (ex: malware Windows → descarta Linux)','Estabelecer limites legais e organizacionais da investigação','Comunicar CSIRT e definir equipe multidisciplinar'], tools:[], kc:'Resposta ao Reconnaissance e Delivery' },
-  { num:'02', name:'Coleta de evidências', desc:'Prioriza evidências que podem desaparecer rapidamente, seguindo a ordem de volatilidade. Preservar o máximo possível, mesmo o que pareça irrelevante no início.', items:['Ordem de volatilidade: RAM → processos → rede → disco','Criar imagem forense bit a bit com DD ou DCFLDD','Dois hashes SHA2 do disco original e dois da cópia','Registrar cadeia de custódia com pelo menos 2 testemunhas','Nunca montar a mídia original diretamente'], tools:['DD / DCFLDD','Volatility','Wireshark / Tcpdump','FTK Imager','CAINE Live CD'], kc:'Coleta pós-Exploitation e Installation' },
-  { num:'03', name:'Análise inicial do evento', desc:'Primeira varredura para identificar pontos de dados com valor evidencial. Não é um estudo aprofundado. Alto volume de falsos positivos é esperado e completamente normal.', items:['Identificar IoCs atômicos (IPs), computacionais (hashes) e comportamentais','Separar logs relevantes para análise posterior','Não descartar evidências mesmo que pareçam irrelevantes','Documentar todos os achados, incluindo falsos positivos'], tools:['Autopsy','The Sleuth Kit','SIEM','Log2timeline'], kc:'Mapeia Installation e C2' },
-  { num:'04', name:'Correlação preliminar', desc:'Detecta padrões ou relações entre os IoCs. Compara informações de várias fontes com o objetivo de descobrir dados que, em conjunto, corroborem ou refutem hipóteses.', items:['Conectar indicadores que se correlacionam entre si','Comparar IoCs com bases de ameaças conhecidas (threat intel)','Identificar IPs, domínios ou hashes recorrentes','Usar MITRE ATT&CK para contextualizar os IoCs encontrados'], tools:['MITRE ATT&CK','VirusTotal','SIEM','Threat intel feeds'], kc:'Cruza fases da Kill Chain' },
-  { num:'05', name:'Normalização de eventos', desc:'Ações do invasor geram dados de várias fontes em formatos diferentes. Combina dados de origens distintas em terminologia única para permitir correlação efetiva.', items:['Padronizar formatos de log de diferentes dispositivos','Usar MITRE ATT&CK como sintaxe padrão para TTPs','Alinhar timestamps de diferentes fontes (atenção a fusos)','Criar taxonomia comum para os eventos investigados'], tools:['Log2timeline / Plaso','Mactime (TSK)','SIEM','ELK Stack'], kc:'Suporte a todas as fases' },
-  { num:'06', name:'Desconflito de eventos', desc:'Vários eventos associados à atividade do invasor em momentos diferentes. O desconflito permite entender a intenção geral e as ações do invasor sem incluir todos os dados brutos.', items:['Identificar eventos duplicados ou sobrepostos','Resolver ambiguidades de atribuição entre usuários e processos','Descartar falsos positivos confirmados nesta etapa','Manter apenas eventos com valor evidencial real'], tools:['Autopsy','Plaso','SIEM','Análise manual'], kc:'Refina C2 e Actions on Objective' },
-  { num:'07', name:'Segunda correlação', desc:'Produz um conjunto ainda mais refinado de dados para a análise de timeline. Mais precisa porque eliminou ruído e duplicatas nas etapas anteriores.', items:['Cruzar eventos normalizados com o Modelo Diamante','Identificar vértices ainda em branco na investigação','Mapear TTPs confirmados no MITRE ATT&CK','Definir hipóteses restantes de investigação'], tools:['MITRE ATT&CK Navigator','SIEM','Maltego'], kc:'Alimenta a análise da Kill Chain' },
-  { num:'08', name:'Linha do tempo', desc:'Ordena eventos em sequência cronológica. Crucial para entender a sequência de ações do invasor, identificar lacunas na defesa e construir a narrativa completa do ataque.', items:['Construir timeline com timestamps normalizados de todas as fontes','Identificar momento do comprometimento inicial (patient zero)','Mapear movimento lateral e escalonamento de privilégios','Identificar lacunas temporais que indicam técnicas anti-forense'], tools:['Mactime (TSK)','Log2timeline / Plaso','Timeline Explorer','Autopsy Timeline'], kc:'Reconstrói sequência completa da Kill Chain' },
-  { num:'09', name:'Análise da Kill Chain', desc:'Coloca IoCs e evidências no modelo que ajuda a entender a relação dos eventos com a intrusão geral e a interação entre invasor e vítima. Usa Kill Chain e Modelo Diamante.', items:['Mapear cada evidência a uma fase da Kill Chain','Preencher os quatro vértices do Diamante com IoCs concretos','Identificar em qual fase o ataque poderia ter sido interrompido','Documentar as 5 relações do Diamante que foram confirmadas','Usar MITRE ATT&CK para nomear técnicas por fase'], tools:['MITRE ATT&CK Navigator','Kill Chain Lockheed Martin','Modelo Diamante','Maltego'], kc:'Esta etapa É a Kill Chain — use a aba ao lado' },
-  { num:'10', name:'Relatórios', desc:'Laudo Pericial ou relatório institucional. Claro, imparcial, baseado em fatos e seguindo os requisitos legais. Três seções: resumo executivo, detalhes técnicos e recomendações.', items:['Resumo executivo: visão de alto nível e impacto geral','Detalhes técnicos: timeline, IoCs, TTPs, sequência de eventos','Recomendações: estratégicas e táticas para fortalecer a segurança','Anexos: capturas de tela, logs e hashes das evidências','Registrar limitações encontradas durante a investigação'], tools:['Template de laudo pericial','NIST SP 800-61','Cadeia de custódia'], kc:'Documenta todas as 7 fases' }
+  {
+    num:'01', name:'Identificação e escopo',
+    desc:'Tudo começa quando você percebe que "algo está errado". Analisar os dados disponíveis para identificar sistemas envolvidos e estabelecer o escopo antes de qualquer coleta.',
+    items:['Determinar quais sistemas podem estar comprometidos','Definir tipo do incidente (ex: malware Windows → descarta Linux)','Estabelecer limites legais e organizacionais da investigação','Comunicar CSIRT e definir equipe multidisciplinar'],
+    apostila:[], market:['TheHive (gestão de casos)','DFIR-IRIS (case management open source)','Jira (adaptado para IR)'], kc:'Resposta ao Reconnaissance e Delivery'
+  },
+  {
+    num:'02', name:'Coleta de evidências',
+    desc:'Prioriza evidências que podem desaparecer rapidamente, seguindo a ordem de volatilidade. Preservar o máximo possível, mesmo o que pareça irrelevante no início.',
+    items:['Ordem de volatilidade: RAM → processos → rede → disco','Criar imagem forense bit a bit com DD ou DCFLDD','Dois hashes SHA2 do disco original e dois da cópia','Registrar cadeia de custódia com pelo menos 2 testemunhas','Nunca montar a mídia original diretamente'],
+    apostila:['DD / DCFLDD','Volatility','Wireshark / Tcpdump','FTK Imager','CAINE Live CD'],
+    market:['Velociraptor (coleta remota via VQL)','Binalyze AIR (coleta enterprise em < 10 min)','KAPE (triage rápido de artefatos Windows)','Magnet RAM Capture'], kc:'Coleta pós-Exploitation e Installation'
+  },
+  {
+    num:'03', name:'Análise inicial do evento',
+    desc:'Primeira varredura para identificar pontos de dados com valor evidencial. Não é estudo aprofundado. Alto volume de falsos positivos é esperado e completamente normal.',
+    items:['Identificar IoCs atômicos (IPs), computacionais (hashes) e comportamentais','Separar logs relevantes para análise posterior','Não descartar evidências mesmo que pareçam irrelevantes','Documentar todos os achados, incluindo falsos positivos'],
+    apostila:['Autopsy','The Sleuth Kit','SIEM','Log2timeline'],
+    market:['Hayabusa (timeline de Windows Event Logs)','Chainsaw (hunting em Event Logs)','Eric Zimmerman Tools (KAPE + parsers)','Splunk / Elastic SIEM'], kc:'Mapeia Installation e C2'
+  },
+  {
+    num:'04', name:'Correlação preliminar',
+    desc:'Detecta padrões ou relações entre os IoCs. Compara informações de várias fontes para descobrir dados que, em conjunto, corroborem ou refutem hipóteses.',
+    items:['Conectar indicadores que se correlacionam entre si','Comparar IoCs com bases de ameaças conhecidas (threat intel)','Identificar IPs, domínios ou hashes recorrentes','Usar MITRE ATT&CK para contextualizar os IoCs encontrados'],
+    apostila:['MITRE ATT&CK','VirusTotal','SIEM','Threat intel feeds'],
+    market:['MISP (plataforma de IoCs compartilhados)','OpenCTI (threat intelligence open source)','Cortex (análise automatizada de observáveis)','Shodan (pivotamento de infraestrutura)'], kc:'Cruza fases da Kill Chain'
+  },
+  {
+    num:'05', name:'Normalização de eventos',
+    desc:'Ações do invasor geram dados de várias fontes em formatos diferentes. Combina dados de origens distintas em terminologia única para permitir correlação efetiva.',
+    items:['Padronizar formatos de log de diferentes dispositivos','Usar MITRE ATT&CK como sintaxe padrão para TTPs','Alinhar timestamps de diferentes fontes (atenção a fusos)','Criar taxonomia comum para os eventos investigados'],
+    apostila:['Log2timeline / Plaso','Mactime (TSK)','SIEM','ELK Stack'],
+    market:['Timesketch (timeline colaborativa, Google)','DFTimewolf (orquestração de coleta e pipeline forense)','Graylog (normalização e indexação de logs)','Sigma (formato padrão de regras de detecção)'], kc:'Suporte a todas as fases'
+  },
+  {
+    num:'06', name:'Desconflito de eventos',
+    desc:'Vários eventos associados à atividade do invasor em momentos diferentes. O desconflito permite entender a intenção geral sem incluir todos os dados brutos.',
+    items:['Identificar eventos duplicados ou sobrepostos','Resolver ambiguidades de atribuição entre usuários e processos','Descartar falsos positivos confirmados nesta etapa','Manter apenas eventos com valor evidencial real'],
+    apostila:['Autopsy','Plaso','SIEM','Análise manual'],
+    market:['Timesketch (anotação colaborativa de timeline)','DFIR-IRIS (notas e tagging de evidências)','Velociraptor (query VQL para filtragem precisa)'], kc:'Refina C2 e Actions on Objective'
+  },
+  {
+    num:'07', name:'Segunda correlação',
+    desc:'Produz um conjunto ainda mais refinado de dados para a análise de timeline. Mais precisa porque eliminou ruído e duplicatas nas etapas anteriores.',
+    items:['Cruzar eventos normalizados com o Modelo Diamante','Identificar vértices ainda em branco na investigação','Mapear TTPs confirmados no MITRE ATT&CK','Definir hipóteses restantes de investigação'],
+    apostila:['MITRE ATT&CK Navigator','SIEM','Maltego'],
+    market:['MITRE ATT&CK Navigator (mapeamento de TTPs)','OpenCTI (grafo de relacionamentos)','Maltego (pivotamento OSINT e infra)','RITA (detecção de beaconing em logs de rede)'], kc:'Alimenta a análise da Kill Chain'
+  },
+  {
+    num:'08', name:'Linha do tempo',
+    desc:'Ordena eventos em sequência cronológica. Crucial para entender a sequência de ações do invasor, identificar lacunas na defesa e construir a narrativa completa do ataque.',
+    items:['Construir timeline com timestamps normalizados de todas as fontes','Identificar momento do comprometimento inicial (patient zero)','Mapear movimento lateral e escalonamento de privilégios','Identificar lacunas temporais que indicam técnicas anti-forense'],
+    apostila:['Mactime (TSK)','Log2timeline / Plaso','Timeline Explorer','Autopsy Timeline'],
+    market:['Timesketch (exploração colaborativa da timeline)','Hayabusa (timeline automática de Event Logs)','Binalyze AIR (timeline automatizada enterprise)','DFTimewolf (pipeline completo coleta → timeline)'], kc:'Reconstrói sequência completa da Kill Chain'
+  },
+  {
+    num:'09', name:'Análise da Kill Chain',
+    desc:'Coloca IoCs e evidências no modelo que ajuda a entender a relação dos eventos com a intrusão geral. Usa Kill Chain e Modelo Diamante para estruturar a análise.',
+    items:['Mapear cada evidência a uma fase da Kill Chain','Preencher os quatro vértices do Diamante com IoCs concretos','Identificar em qual fase o ataque poderia ter sido interrompido','Documentar as 5 relações do Diamante que foram confirmadas','Usar MITRE ATT&CK para nomear técnicas por fase'],
+    apostila:['MITRE ATT&CK Navigator','Kill Chain Lockheed Martin','Modelo Diamante','Maltego'],
+    market:['MITRE ATT&CK Navigator (camadas por campanha)','OpenCTI (casos ligados a TTPs)','Vectr (purple team e mapeamento de cobertura)','RE&CT (playbooks de resposta mapeados ao ATT&CK)'], kc:'Esta etapa É a Kill Chain — use a aba ao lado'
+  },
+  {
+    num:'10', name:'Relatórios',
+    desc:'Laudo Pericial ou relatório institucional. Claro, imparcial, baseado em fatos, seguindo requisitos legais. Três seções: resumo executivo, detalhes técnicos e recomendações.',
+    items:['Resumo executivo: visão de alto nível e impacto geral','Detalhes técnicos: timeline, IoCs, TTPs, sequência de eventos','Recomendações: estratégicas e táticas para fortalecer a segurança','Anexos: capturas de tela, logs e hashes das evidências','Registrar limitações encontradas durante a investigação'],
+    apostila:['Template de laudo pericial','NIST SP 800-61','Cadeia de custódia'],
+    market:['TheHive (geração de relatório a partir do caso)','DFIR-IRIS (exportação de relatórios estruturados)','Timesketch (narrativa exportável da timeline)','Jira / Confluence (documentação colaborativa)'], kc:'Documenta todas as 7 fases'
+  }
 ];
 
 let mfI = 0;
-
 function mfR(i) {
   mfI = i;
   const s = MF[i];
@@ -696,14 +408,24 @@ function mfR(i) {
   document.getElementById('sd-items').innerHTML = s.items.map(x =>
     `<div class="sd-item"><div class="sd-dot"></div><span>${x}</span></div>`
   ).join('');
-  const tw = document.getElementById('sd-tw');
-  if (s.tools.length) {
-    tw.style.display = 'block';
-    document.getElementById('sd-tools').innerHTML = s.tools.map(t => `<span class="chip">${t}</span>`).join('');
-  } else tw.style.display = 'none';
+
+  const hasTools = s.apostila.length || s.market.length;
+  document.getElementById('sd-tools-block').style.display = hasTools ? 'block' : 'none';
+  if (hasTools) {
+    document.getElementById('sd-tools-apostila').innerHTML = s.apostila.length
+      ? s.apostila.map(t => `<span class="chip">${t}</span>`).join('')
+      : '<span style="font-size:.85rem;color:var(--ink3);font-family:DM Mono,monospace;">não listada na apostila</span>';
+    const mw = document.getElementById('sd-market-wrap');
+    if (s.market.length) {
+      mw.style.display = 'block';
+      document.getElementById('sd-tools-market').innerHTML = s.market.map(t => `<span class="chip-market">${t}</span>`).join('');
+    } else mw.style.display = 'none';
+  }
+
   const kw = document.getElementById('sd-kw');
   if (s.kc) { kw.style.display = 'block'; document.getElementById('sd-kc').textContent = '→ ' + s.kc; }
   else kw.style.display = 'none';
+
   document.querySelectorAll('.ms-btn').forEach((el, j) => el.classList.toggle('active', j === i));
 }
 
